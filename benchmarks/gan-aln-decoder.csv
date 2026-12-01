@@ -1,0 +1,12 @@
+metric,unit,native,grouped_valid
+compute_seconds,s,1032.922691,732.223705
+train_seconds,s,987.794944,613.615432
+validation_seconds,s,45.127747,118.608273
+sample_input_seconds,s,388.037119,383.639005
+forward_seconds,s,133.272666,62.329499
+backward_seconds,s,455.578645,158.565753
+peak_allocated_bytes,bytes,59775364096,60311534080
+peak_reserved_bytes,bytes,82724257792,83051413504
+train_structures,count,347,347
+validation_structures,count,36,36
+updates,count,87,87

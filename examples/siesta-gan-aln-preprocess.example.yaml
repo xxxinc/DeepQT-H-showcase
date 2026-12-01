@@ -1,0 +1,31 @@
+# Annotated excerpt of a periodic GaN/AlN preparation recipe.
+# Use with the research runner and the matching DFT exports and basis files.
+#
+# The CLI selects the input dialect and the output release:
+#   --dft siesta --input-format hdf5
+#   --raw-root /path/to/dft/gan-aln --output /path/to/releases/gan-aln-v1
+#
+# Keep the ordered train, val and test structure IDs in a local split file:
+#   --split fixed --split-file /path/to/splits/gan-aln.json
+#
+# T1 long-range supervision requires both H and field labels:
+#   --labels hamiltonian,fields --operators sqe,source,moment2,jets
+# Add the matching source-operator settings and complete basis_by_z from
+# the research recipe before publishing. Use --inspect to check the inputs.
+
+# Match the periodicity, energy reference and order of the DFT export.
+pbc: [true, true, true]
+gauge: volume_mean_vh
+hamiltonian_unit: eV
+orbital_order: siesta
+atomic_numbers: [7, 13, 31]
+fields_file: fields.npz
+
+# The runner uses the model configuration to fix the AO decoder layout.
+model_config: /path/to/research/config/gan-aln-t1-lr.yaml
+
+# Keep the original orbital files when preparing projection moments.
+basis_paths:
+  "7": /path/to/basis/N.ion.xml
+  "13": /path/to/basis/Al.ion.xml
+  "31": /path/to/basis/Ga.ion.xml

@@ -1,0 +1,35 @@
+# Annotated excerpt of a T1 long-range run input. Apply these bindings to
+# the matching research configuration and fill in the local assets.
+schema_version: 1
+profile: gan_aln_periodic
+stage: t1
+
+data:
+  # Labels, operators and frozen splits are read through the same release.
+  dataset_format: prepared_v3
+  manifest: /path/to/releases/gan-aln-v1/manifest.json
+  manifest_sha256: "<sha256-of-published-manifest>"
+
+initialization:
+  # Warm-start from the T0 model. An interrupted T1 run resumes separately.
+  checkpoint: /path/to/runs/gan-aln-t0/checkpoints/best.pt
+
+preparation:
+  # Validate the labeled release before starting a separate training run.
+  action: validate
+  labels: true
+
+training:
+  # Use the prepared long-range projection alongside the short-range H.
+  explicit_lr: true
+
+runtime:
+  device: cuda
+  # Read the precomputed valid-block decode plan from the release.
+  decoder_mode: grouped_valid
+
+output:
+  directory: /path/to/runs/gan-aln-t1-lr
+
+# Evaluation uses a separate input. Bind the same release, set
+# prediction.checkpoint to the T1 best.pt, and set evaluation.splits: [test].
